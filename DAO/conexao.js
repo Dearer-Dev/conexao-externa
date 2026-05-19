@@ -1,15 +1,15 @@
-const mysql = require("mysql2/promise")
-const { config } = require("dotenv")
+import mysql from 'mysql2/promise'
+import dotenv from 'dotenv'
 
-config()
+dotenv.config()
 
 async function conexao() {
     const pool = mysql.createPool({
-        host: , 
-        port: ,
-        user: , 
-        password: , 
-        database:
+        host: process.env.HOST_DATABASE, 
+        port: process.env.PORTA_DB,
+        user: process.env.DB_USER, 
+        password: process.env.PASSWORD, 
+        database: process.env.DATA_BASE
     })
     return pool
 } // <-- Fechando a função conexao
@@ -35,4 +35,4 @@ async function testarConexao() {
   }
 }
 
-module.exports = { conexao, closeConexao, testarConexao }
+export {conexao, closeConexao, testarConexao}

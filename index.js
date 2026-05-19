@@ -1,32 +1,22 @@
-
 import express from 'express'
+import dotenv from 'dotenv'
+import {conexao, testarConexao} from './DAO/conexao.js'
 
 const app = express()
+app.use(express.json())
+app.use(express.Router())
 
-app.get('/', (req, res) =>{
-    res.json('Ola Mundo ...')
-})
+import { router_veiculo } from './routes/router_Veiculo.js'
+import { router_proprietario } from './routes/router_Proprietario.js'
+import { router_vaga } from './routes/router_Vaga.js'
+import { router_registro } from './routes/router_Registro.js'
 
-app.get('/cliente', async (req, res) =>{
-    let produtos = await listarProdutos()
-    res.json(produtos)
-})
+app.use('/', router_veiculo)
+app.use('/', router_proprietario)
+app.use('/', router_vaga)
+app.use('/', router_registro)
 
-app.post('/cliente', async (req, res) =>{
-    let produtos = await listarProdutos()
-    res.json(produtos)
-})
-
-app.put('/cliente', async (req, res) =>{
-    let produtos = await listarProdutos()
-    res.json(produtos)
-})
-
-app.delete('/cliente', async (req, res) =>{
-    let produtos = await listarProdutos()
-    res.json(produtos)
-})
-
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000')
+app.listen(process.env.PORTA, () =>{
+    console.log(`Operando na porta ${process.env.PORTA}`),
+    testarConexao(conexao())
 })
